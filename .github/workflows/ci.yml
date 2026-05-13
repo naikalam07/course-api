@@ -1,0 +1,35 @@
+name : CI Pipeline
+
+on:
+   push:
+    branches: [ main ]
+   pull_request:
+    branches: [ main ]
+
+jobs:
+   tests:
+     - name : 
+       on: ubuntu-latest
+  
+    - name: checkout 
+
+    - name: Install dependencies
+      pip install pytest
+ 
+    - name: Set up python
+      with:
+       python 3.11
+
+
+build-docker:
+    name: Build Docker Image
+    on: ubuntu-latest
+    needs: tests
+
+
+
+
+   - name: Build Image
+     on: docker build -t course-api:v1 .
+    
+   docker ps
